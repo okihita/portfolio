@@ -15,6 +15,7 @@ import {
   RotateCcw,
   ChevronLeft,
   ChevronRight,
+  X,
 } from "lucide-react";
 import Image from "next/image";
 import { useState, useEffect, useMemo } from "react";
@@ -39,6 +40,34 @@ export default function ProjectMockup({
 
   const [currentIdx, setCurrentIdx] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightboxOpen(false);
+      if (e.key === "ArrowRight" && images && images.length > 1) {
+        setCurrentIdx((prev) => (prev + 1) % images.length);
+      }
+      if (e.key === "ArrowLeft" && images && images.length > 1) {
+        setCurrentIdx((prev) => (prev - 1 + images.length) % images.length);
+      }
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = "auto";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [lightboxOpen, images]);
+
+  const formatImageLabel = (src: string) => {
+    const file = src.split("/").pop() ?? "";
+    return file
+      .replace(/\.[^/.]+$/, "")
+      .replace(/[-_]+/g, " ")
+      .replace(/\b\w/g, (c) => c.toUpperCase());
+  };
 
   useEffect(() => {
     if (!images || images.length <= 1 || isPaused) return;
@@ -279,10 +308,14 @@ export default function ProjectMockup({
             <span className="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700 inline-block" />
             <span className="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700 inline-block" />
           </div>
-          <div className="flex-1 max-w-md bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800/80 rounded-md px-3 py-1 flex items-center gap-2 text-xs font-mono text-zinc-600 dark:text-zinc-400">
-            <Lock className="w-3 h-3 text-emerald-500" />
-            <span className="truncate">{project.links.live ?? `https://${project.id}.dev/app`}</span>
-          </div>
+          {project.links.live ? (
+            <div className="flex-1 max-w-md bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800/80 rounded-md px-3 py-1 flex items-center gap-2 text-xs font-mono text-zinc-600 dark:text-zinc-400">
+              <Lock className="w-3 h-3 text-emerald-500" />
+              <span className="truncate">{project.links.live}</span>
+            </div>
+          ) : (
+            <div className="flex-1" />
+          )}
           <div className="flex items-center gap-2 text-zinc-400 dark:text-zinc-500 text-xs">
             <Globe className="w-3.5 h-3.5" />
           </div>
@@ -290,9 +323,10 @@ export default function ProjectMockup({
 
         {images && images.length > 0 ? (
           <div
-            className="relative w-full aspect-[16/10] overflow-hidden bg-zinc-900 dark:bg-zinc-950 group"
+            className="relative w-full aspect-[16/10] overflow-hidden bg-zinc-900 dark:bg-zinc-950 group cursor-zoom-in"
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
+            onClick={() => setLightboxOpen(true)}
           >
             <AnimatePresence mode="wait">
               <motion.div
@@ -305,7 +339,7 @@ export default function ProjectMockup({
               >
                 <Image
                   src={images[currentIdx]}
-                  alt={`${project.title} Screenshot ${currentIdx + 1}`}
+                  alt={`${project.title} - ${formatImageLabel(images[currentIdx])}`}
                   fill
                   className="object-cover object-top"
                   priority={currentIdx === 0}
@@ -316,15 +350,21 @@ export default function ProjectMockup({
             {images.length > 1 && (
               <>
                 <button
-                  onClick={handlePrev}
-                  className="absolute left-2 top-1/2 -translate-y-1/2 z-30 p-1.5 rounded-full bg-black/60 text-white hover:bg-black/90 backdrop-blur-xs transition-all shadow-md"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handlePrev();
+                  }}
+                  className="absolute left-2 top-1/2 -translate-y-1/2 z-30 p-1.5 rounded-full bg-black/80 text-white hover:bg-black transition-all shadow-md"
                   aria-label="Previous Screenshot"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <button
-                  onClick={handleNext}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 z-30 p-1.5 rounded-full bg-black/60 text-white hover:bg-black/90 backdrop-blur-xs transition-all shadow-md"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleNext();
+                  }}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 z-30 p-1.5 rounded-full bg-black/80 text-white hover:bg-black transition-all shadow-md"
                   aria-label="Next Screenshot"
                 >
                   <ChevronRight className="w-4 h-4" />
@@ -334,7 +374,10 @@ export default function ProjectMockup({
                   {images.map((_, dotIdx) => (
                     <button
                       key={dotIdx}
-                      onClick={() => setCurrentIdx(dotIdx)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setCurrentIdx(dotIdx);
+                      }}
                       className={`h-1.5 rounded-full transition-all ${
                         dotIdx === currentIdx
                           ? "bg-emerald-400 w-5"
@@ -345,6 +388,69 @@ export default function ProjectMockup({
                   ))}
                 </div>
               </>
+            )}
+
+            {lightboxOpen && (
+              <div
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setLightboxOpen(false);
+                }}
+                className="fixed inset-0 z-50 bg-zinc-950/95 flex flex-col items-center justify-center p-4 sm:p-8 cursor-default"
+              >
+                <div
+                  onClick={(e) => e.stopPropagation()}
+                  className="w-full max-w-6xl flex flex-col gap-3"
+                >
+                  <div className="flex items-center justify-between text-zinc-100 bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-2.5">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span className="text-xs font-mono text-emerald-400 shrink-0">
+                        {currentIdx + 1} / {images.length}
+                      </span>
+                      <span className="text-sm font-medium truncate">
+                        {project.title} — {formatImageLabel(images[currentIdx])}
+                      </span>
+                    </div>
+                    <button
+                      onClick={() => setLightboxOpen(false)}
+                      className="p-1.5 rounded-md text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors shrink-0"
+                      aria-label="Close Lightbox"
+                    >
+                      <X className="w-5 h-5" />
+                    </button>
+                  </div>
+
+                  <div className="relative w-full h-[78vh] bg-zinc-900 border border-zinc-800 rounded-lg overflow-hidden">
+                    <Image
+                      src={images[currentIdx]}
+                      alt={`${project.title} - ${formatImageLabel(images[currentIdx])}`}
+                      fill
+                      className="object-contain"
+                      sizes="(max-width: 1280px) 100vw, 1152px"
+                      priority
+                    />
+
+                    {images.length > 1 && (
+                      <>
+                        <button
+                          onClick={handlePrev}
+                          className="absolute left-3 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-zinc-900 border border-zinc-700 text-white hover:bg-zinc-800 transition-colors"
+                          aria-label="Previous Screenshot"
+                        >
+                          <ChevronLeft className="w-5 h-5" />
+                        </button>
+                        <button
+                          onClick={handleNext}
+                          className="absolute right-3 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-zinc-900 border border-zinc-700 text-white hover:bg-zinc-800 transition-colors"
+                          aria-label="Next Screenshot"
+                        >
+                          <ChevronRight className="w-5 h-5" />
+                        </button>
+                      </>
+                    )}
+                  </div>
+                </div>
+              </div>
             )}
           </div>
         ) : (

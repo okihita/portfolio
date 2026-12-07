@@ -19,14 +19,9 @@ export default function Hero() {
           </h1>
 
           {/* Subtitle */}
-          <div className="space-y-4">
-            <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed font-normal">
-              Hands-on Tech Lead and Systems Architect with 10+ years shipping mission-critical production software—from distributed media intelligence and multimodal ERP engines to high-concurrency banking platforms serving 25M+ users.
-            </p>
-            <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed font-normal">
-              Dedicated to producing SOLID, maintainable, strictly linted, and observed clean code. Highly aligned with business value, and able to produce the highest results with minimum supervision and direction.
-            </p>
-          </div>
+          <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed font-normal">
+            Hands-on Tech Lead and Systems Architect with 10+ years shipping mission-critical production software—from distributed media intelligence and multimodal ERP engines to high-concurrency banking platforms serving 25M+ users.
+          </p>
 
           {/* Core Technical Highlights Pills */}
           <div className="pt-2 flex flex-wrap gap-2 text-xs font-mono text-zinc-700 dark:text-zinc-300">
@@ -72,8 +67,8 @@ export default function Hero() {
             <div className="text-xs text-zinc-500 dark:text-zinc-400">High-Concurrency Users (Core & Edge)</div>
           </div>
           <div className="space-y-1">
-            <div className="text-2xl font-bold font-mono text-zinc-900 dark:text-zinc-100">Sub-Second</div>
-            <div className="text-xs text-zinc-500 dark:text-zinc-400">Distributed State & Multi-Agent Locking</div>
+            <div className="text-2xl font-bold font-mono text-zinc-900 dark:text-zinc-100">496 Endpoints</div>
+            <div className="text-xs text-zinc-500 dark:text-zinc-400">Nationwide Real-Time Ingestion</div>
           </div>
         </div>
       </div>
