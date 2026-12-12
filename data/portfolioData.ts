@@ -60,6 +60,35 @@ export const PORTFOLIO_DATA = {
 
   projects: [
     {
+      id: "foreword-library",
+      title: "Foreword Library — Concept Redesign & AI Desk Assistant",
+      category: "Full-Stack & AI",
+      tagline: "Independent Concept Redesign with Tool-Calling AI Desk Guide",
+      description:
+        "Unsolicited concept redesign and full-stack rebuild for Foreword Library, an independent community reading room across Jakarta and Bandung. Built on Next.js 16 with edge-cached ISR, a 2,891-title searchable catalog with branch/genre/A-Z filters, live Google Calendar .ics event sync with a server-cached Drive image proxy, and a tool-calling AI desk assistant.",
+      mockType: "browser",
+      liveUrl: "https://foreword.okihita.com",
+      images: ["/images/foreword-library.jpg"],
+      metrics: [
+        { label: "Catalog Size", value: "2,891 Titles" },
+        { label: "Page Caching", value: "60s Edge ISR" },
+        { label: "AI Assistant", value: "4 Live Tools" },
+      ],
+      engineeringFeats: [
+        "Built a tool-calling AI desk assistant (Ask Foreword) that queries the live book catalog, upcoming calendar events, Fair Finds inventory, and branch info with per-IP rate limiting.",
+        "Implemented RFC 5545 .ics calendar parsing with HTML sanitization and a 24-hour cached /api/event-image proxy to eliminate Google Drive 429 hotlink rate limits.",
+        "Engineered an instant 2,891-title catalog explorer with branch/room/genre/A-Z filtering, shareable ?book= and ?event= deep links, and procedural literary SVG section seams.",
+      ],
+      techStack: [
+        "Next.js 16",
+        "TypeScript",
+        "Tailwind CSS v4",
+        "Tool Calling AI",
+        "Google Calendar .ics",
+        "Vercel",
+      ],
+    },
+    {
       id: "serpent",
       title: "sERPent — Multimodal Retail ERP & Headless Commerce",
       category: "Systems & Cloud",
