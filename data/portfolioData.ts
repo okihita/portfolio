@@ -67,7 +67,9 @@ export const PORTFOLIO_DATA = {
       description:
         "Unsolicited concept redesign and full-stack rebuild for Foreword Library, an independent community reading room across Jakarta and Bandung. Built on Next.js 16 with edge-cached ISR, a 2,891-title searchable catalog with branch/genre/A-Z filters, live Google Calendar .ics event sync with a server-cached Drive image proxy, and a tool-calling AI desk assistant.",
       mockType: "browser",
-      liveUrl: "https://foreword.okihita.com",
+      links: {
+        live: "https://foreword.okihita.com",
+      },
       images: ["/images/foreword-library.jpg"],
       metrics: [
         { label: "Catalog Size", value: "2,891 Titles" },
