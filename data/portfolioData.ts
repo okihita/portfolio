@@ -61,11 +61,11 @@ export const PORTFOLIO_DATA = {
   projects: [
     {
       id: "foreword-library",
-      title: "Foreword Library — Concept Redesign & AI Desk Assistant",
+      title: "Foreword Library — Web Platform & AI Desk Assistant (Pre-Launch)",
       category: "Full-Stack & AI",
-      tagline: "Independent Concept Redesign with Tool-Calling AI Desk Guide",
+      tagline: "Pro Bono Web Platform & Tool-Calling AI Desk Assistant",
       description:
-        "Unsolicited concept redesign and full-stack rebuild for Foreword Library, an independent community reading room across Jakarta and Bandung. Built on Next.js 16 with edge-cached ISR, a 2,891-title searchable catalog with branch/genre/A-Z filters, live Google Calendar .ics event sync with a server-cached Drive image proxy, and a tool-calling AI desk assistant.",
+        "Full-stack web platform and AI desk assistant engineered pro bono for Foreword Library, an independent community reading room across Jakarta and Bandung (live staging ahead of domain cutover). Built on Next.js 16 with 60s edge-cached ISR, a 2,891-title searchable catalog with branch/genre/A-Z filters, live Google Calendar .ics event sync with a server-cached Drive image proxy, and a tool-calling AI desk assistant.",
       mockType: "browser",
       links: {
         live: "https://foreword.okihita.com",
